@@ -1,0 +1,698 @@
+[
+    {
+        "teks": "Jalan di depan rumah saya rusak parah dan berlubang, sudah berbulan-bulan tidak diperbaiki",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Lampu jalan di gang kami mati sudah 3 bulan, warga takut keluar malam",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Jembatan penyeberangan di Jalan A. Yani kondisinya sangat memprihatinkan dan membahayakan",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Drainase di kelurahan kami tersumbat menyebabkan banjir setiap hujan deras",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Trotoar untuk pejalan kaki di Jalan Sudirman rusak dan tidak layak",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Perbaikan jalan di RT 05 sudah lama dijanjikan tapi belum ada realisasi",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Gorong-gorong di bawah jalan utama kampung sudah runtuh, air meluap ke rumah warga",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon perbaikan aspal jalan lingkungan yang sudah mengelupas di beberapa titik",
+        "kategori": "Infrastruktur",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Sampah menumpuk di TPS dekat pasar tidak diangkut selama seminggu, bau menyengat",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Sungai di belakang perumahan kami sangat tercemar oleh limbah pabrik tahu",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Pohon tumbang di taman kota belum dibersihkan dan menghalangi jalan",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Banyak warga yang membuang sampah sembarangan di tepi sungai Martapura",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Asap pembakaran sampah di lahan kosong mengganggu pernapasan warga sekitar",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon penambahan tempat sampah di sepanjang jalan protokol kota",
+        "kategori": "Lingkungan",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Taman bermain anak di kelurahan kami kotor dan tidak terawat",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pencemaran udara dari knalpot kendaraan berat di jalan perumahan sangat mengganggu",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Puskesmas di kelurahan kami kekurangan dokter, pasien harus antri berjam-jam",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Obat-obatan di puskesmas sering kosong, warga harus beli sendiri di apotek",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Ada wabah demam berdarah di RT kami tapi belum ada fogging dari dinas kesehatan",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Posyandu di desa kami sudah lama tidak beroperasi karena bangunan rusak",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Mohon diadakan program pemeriksaan kesehatan gratis untuk lansia di kelurahan kami",
+        "kategori": "Kesehatan",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Ambulans desa rusak dan tidak bisa digunakan untuk keadaan darurat",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Fasilitas BPJS di rumah sakit daerah pelayanannya sangat lambat dan diskriminatif",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Air bersih PDAM sering mati mendadak tanpa pemberitahuan ke warga",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Gedung sekolah SDN 5 atapnya bocor dan ruang kelas tidak layak untuk belajar",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Guru honorer di sekolah kami gajinya sangat kecil dan sering telat dibayar",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Perpustakaan sekolah tidak memiliki buku yang memadai untuk siswa",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Mohon bantuan beasiswa untuk anak-anak kurang mampu di kelurahan kami",
+        "kategori": "Pendidikan",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Laboratorium komputer di SMPN 3 rusak semua, siswa tidak bisa praktik",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Toilet sekolah sangat jorok dan tidak ada air bersih, anak-anak memilih menahan",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Banyak anak putus sekolah di kampung kami karena ekonomi, perlu program bantuan",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Sarana olahraga di sekolah sangat minim, lapangan tidak layak digunakan",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Sering terjadi pencurian motor di komplek perumahan kami, mohon patroli intensif",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Penerangan jalan di gang-gang kecil sangat minim, rawan tindak kriminal",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Ada kelompok pemuda yang sering mabuk-mabukan dan meresahkan warga di malam hari",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Pos ronda di RT kami sudah rusak, warga tidak punya tempat untuk jaga malam",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Terjadi perampokan di toko warga semalam, pelaku belum tertangkap",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon pemasangan CCTV di persimpangan utama kelurahan untuk keamanan warga",
+        "kategori": "Keamanan",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Banyak kendaraan parkir sembarangan di badan jalan, mengganggu lalu lintas",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Pergaulan remaja yang mengkhawatirkan, banyak yang terlibat narkoba di kampung kami",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Bantuan sosial dari pemerintah tidak merata, banyak warga miskin yang tidak dapat",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Penyandang disabilitas di kelurahan kami tidak mendapat perhatian dari pemerintah",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Banyak pengangguran di kalangan pemuda, perlu program pelatihan kerja",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Rumah warga terdampak banjir belum mendapat bantuan pemulihan dari pemerintah",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon program pemberdayaan UMKM untuk ibu-ibu rumah tangga di RT kami",
+        "kategori": "Sosial",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Lansia di desa kami banyak yang hidup sendiri tanpa pendampingan sosial",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Data penerima PKH tidak akurat, banyak warga mampu yang justru mendapat bantuan",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Anak yatim piatu di panti asuhan setempat butuh bantuan kebutuhan sekolah",
+        "kategori": "Sosial",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pelayanan di kantor kelurahan sangat lambat dan pegawainya tidak ramah",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Pengurusan KTP di Dukcapil berbelit-belit dan memakan waktu berminggu-minggu",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Website layanan publik kota sering error dan tidak bisa diakses",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Mohon perpanjangan jam layanan kantor kecamatan agar warga pekerja bisa mengurus",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pelayanan BPJS di rumah sakit daerah mengecewakan, pasien diperlakukan berbeda",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Biaya administrasi di kelurahan tidak transparan, dicurigai ada pungutan liar",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Pegawai kecamatan sering tidak ada di tempat saat jam kerja",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Antrean pengurusan surat di kelurahan sangat panjang tanpa sistem nomor antrian",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pasar tradisional kami kotor dan kumuh, pedagang mengeluh sepi pembeli",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "UMKM di kampung kami sulit mendapat akses modal dari bank",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Harga sembako naik drastis tapi gaji buruh tetap, warga kesulitan memenuhi kebutuhan",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Pedagang kaki lima digusur tanpa solusi relokasi yang jelas dari pemerintah",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon diadakan pelatihan kewirausahaan untuk pemuda pengangguran di kelurahan",
+        "kategori": "Ekonomi",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Retribusi pasar terlalu tinggi, memberatkan pedagang kecil",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Wisata sungai di kelurahan kami berpotensi tapi tidak ada dukungan pemerintah",
+        "kategori": "Ekonomi",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Banyak toko tutup karena tidak mampu bersaing dengan minimarket franchise",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Kemacetan di jalan protokol semakin parah setiap jam pulang kerja",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Angkutan umum di kota sudah tidak layak, banyak yang rusak dan tidak ber-AC",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Jembatan penghubung antar kampung sudah rapuh dan berbahaya untuk dilewati",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Tidak ada halte bus di depan sekolah, siswa harus menunggu di pinggir jalan",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Pelabuhan sungai di daerah kami tidak terawat dan dermaga sudah lapuk",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Mohon penambahan rute angkutan kota ke daerah pinggiran yang belum terlayani",
+        "kategori": "Transportasi",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Rambu lalu lintas di persimpangan hilang, sering terjadi kecelakaan",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Tarif parkir di pusat kota tidak wajar dan tidak ada karcis resmi",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Jalan berlubang besar di depan SPBU sangat berbahaya untuk pengendara motor",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Terima kasih kepada DPRD yang sudah memperjuangkan perbaikan jalan di kampung kami",
+        "kategori": "Infrastruktur",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Apresiasi untuk program penghijauan kota yang sangat bagus tahun ini",
+        "kategori": "Lingkungan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Program vaksinasi gratis di puskesmas sangat membantu warga kurang mampu",
+        "kategori": "Kesehatan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Bantuan beasiswa dari pemerintah kota sangat bermanfaat untuk anak kami",
+        "kategori": "Pendidikan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Patroli rutin polisi di komplek kami membuat warga merasa aman",
+        "kategori": "Keamanan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Program bantuan modal untuk UMKM sangat membantu pedagang kecil di pasar",
+        "kategori": "Ekonomi",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pelayanan e-KTP di kecamatan sudah jauh lebih cepat dari sebelumnya",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Penambahan armada bus kota sangat membantu mobilitas warga",
+        "kategori": "Transportasi",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Saluran air di komplek kami meluap setiap kali hujan, rumah warga kebanjiran",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon perhatian untuk perbaikan MCK umum di pasar yang sudah tidak berfungsi",
+        "kategori": "Infrastruktur",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Warga sangat kecewa karena program bedah rumah tidak tepat sasaran",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Jembatan gantung ke sekolah anak-anak sudah hampir ambruk, sangat berbahaya",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Program posyandu di kelurahan kami berjalan sangat baik, terima kasih",
+        "kategori": "Kesehatan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Kebakaran hutan dan lahan menyebabkan kabut asap tebal di kota, sangat berbahaya",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Saya mengapresiasi transparansi anggaran DPRD yang sudah dipublikasikan",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Banyak jalan tanah di pemukiman padat belum diaspal, becek saat hujan",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Terjadi keracunan massal di SD karena jajan sembarangan, perlu pengawasan",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Program beasiswa untuk mahasiswa dari keluarga tidak mampu perlu diperluas",
+        "kategori": "Pendidikan",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pelecehan seksual terhadap anak terjadi di kampung kami, butuh penanganan segera",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Harga BBM naik tapi subsidi transportasi publik tidak ada, warga terbebani",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Pengelolaan sampah di kota sudah membaik dengan adanya bank sampah",
+        "kategori": "Lingkungan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Korban banjir di bantaran sungai belum dievakuasi padahal air terus naik",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Akses internet di sekolah pinggiran sangat buruk, menghambat pembelajaran online",
+        "kategori": "Pendidikan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Jalur evakuasi bencana di kawasan rawan banjir tidak ada penanda sama sekali",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Program bedah rumah pemerintah tahun ini sangat tepat sasaran, terima kasih",
+        "kategori": "Sosial",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Masih banyak jalan rusak di daerah pelosok yang tidak tersentuh pembangunan",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Kualitas air PDAM sangat buruk berwarna kuning dan berbau, tidak layak konsumsi",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Kami berharap ada program pelatihan IT gratis untuk pemuda di kelurahan kami",
+        "kategori": "Pendidikan",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Penjual narkoba berkeliaran bebas di sekitar sekolah, anak-anak terancam",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Industri rumahan di kampung kami membuang limbah cair langsung ke sungai",
+        "kategori": "Lingkungan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Bantuan pangan untuk warga miskin sangat membantu di masa pandemi",
+        "kategori": "Sosial",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Pelayanan di kantor Dukcapil sangat memuaskan setelah renovasi",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Perlu ada jembatan baru karena warga harus memutar jauh untuk ke sekolah",
+        "kategori": "Transportasi",
+        "sentimen": "Netral",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Pasar malam ilegal meresahkan warga karena bising sampai larut malam",
+        "kategori": "Ekonomi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Pembangunan gedung serba guna di kelurahan sangat dibutuhkan warga",
+        "kategori": "Infrastruktur",
+        "sentimen": "Netral",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Listrik sering padam tanpa pemberitahuan, merusak peralatan elektronik warga",
+        "kategori": "Infrastruktur",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Tenaga kesehatan di puskesmas pembantu sangat kurang, hanya ada 1 bidan",
+        "kategori": "Kesehatan",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Perlu segera dibangun shelter untuk korban kekerasan dalam rumah tangga",
+        "kategori": "Sosial",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Siswa harus berjalan kaki 5 km karena tidak ada transportasi sekolah",
+        "kategori": "Transportasi",
+        "sentimen": "Negatif",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Sangat mengapresiasi pembangunan taman kota yang baru diresmikan",
+        "kategori": "Lingkungan",
+        "sentimen": "Positif",
+        "urgensi": "Normal"
+    },
+    {
+        "teks": "Indikasi korupsi dana desa, pembangunan tidak sesuai dengan anggaran",
+        "kategori": "Pelayanan Publik",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    },
+    {
+        "teks": "Mohon pemerintah memberikan stimulus ekonomi untuk pedagang terdampak banjir",
+        "kategori": "Ekonomi",
+        "sentimen": "Netral",
+        "urgensi": "Perlu Perhatian"
+    },
+    {
+        "teks": "Gang di perkampungan padat sangat sempit dan tidak ada akses pemadam kebakaran",
+        "kategori": "Keamanan",
+        "sentimen": "Negatif",
+        "urgensi": "Darurat"
+    }
+]

@@ -11,8 +11,6 @@ use App\Http\Controllers\Staf\DashboardController as StafDashboardController;
 use App\Http\Controllers\Staf\PengaduanController;
 use App\Http\Controllers\Staf\JadwalRapatController;
 use App\Http\Controllers\Staf\KehadiranController;
-use App\Http\Controllers\Staf\BeritaController;
-use App\Http\Controllers\Public\BeritaPublicController;
 use App\Http\Controllers\Anggota\PengaduanKomisiController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -33,10 +31,6 @@ Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 Route::get('/profil-anggota', [ProfilAnggotaController::class, 'index'])->name('profil-anggota.index');
 Route::get('/profil-anggota/{id}', [ProfilAnggotaController::class, 'show'])->name('profil-anggota.show');
 Route::get('/kalender', [KalenderController::class, 'index'])->name('kalender');
-
-// Berita Public
-Route::get('/berita', [BeritaPublicController::class, 'index'])->name('berita.index');
-Route::get('/berita/{id}', [BeritaPublicController::class, 'show'])->name('berita.show');
 
 // Pengaduan Public
 Route::get('/pengaduan', [PengaduanPublicController::class, 'create'])->name('pengaduan.create');
@@ -64,9 +58,6 @@ Route::prefix('staf')->name('staf.')->middleware(['auth', 'role:staf'])->group(f
     // Kehadiran
     Route::get('/kehadiran/{jadwalId}', [KehadiranController::class, 'show'])->name('kehadiran.show');
     Route::post('/kehadiran/{jadwalId}', [KehadiranController::class, 'store'])->name('kehadiran.store');
-
-    // Berita
-    Route::resource('/berita', BeritaController::class)->except(['show']);
 });
 
 // === ANGGOTA DPRD ===

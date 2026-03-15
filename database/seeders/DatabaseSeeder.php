@@ -110,54 +110,109 @@ class DatabaseSeeder extends Seeder
             'Banjarmasin Tengah' => ['Kertak Baru Ilir', 'Gadang', 'Seberang Mesjid', 'Kelayan Dalam'],
         ];
 
-        $judulPengaduan = [
-            ['judul' => 'Jalan Rusak di Kelurahan Sungai Miai', 'isi' => 'Jalan di depan RT 05 RW 02 Kelurahan Sungai Miai sangat rusak dan berlubang. Sudah beberapa bulan tidak ada perbaikan. Mohon segera ditindaklanjuti karena membahayakan pengendara.', 'kategori_id' => 1, 'sentimen' => 'Perlu Perhatian'],
-            ['judul' => 'Sampah Menumpuk di Pasar Lama', 'isi' => 'Tumpukan sampah di sekitar Pasar Lama sudah sangat mengganggu. Bau tidak sedap menyebar ke pemukiman warga. Sudah dilaporkan ke kelurahan tapi belum ada tindakan.', 'kategori_id' => 5, 'sentimen' => 'Darurat'],
-            ['judul' => 'Puskesmas Kekurangan Obat', 'isi' => 'Puskesmas di Kecamatan Banjarmasin Selatan sering kehabisan obat-obatan dasar. Warga terpaksa membeli di apotek dengan harga mahal.', 'kategori_id' => 2, 'sentimen' => 'Perlu Perhatian'],
-            ['judul' => 'Lampu Jalan Mati', 'isi' => 'Lampu penerangan jalan di Jl. A. Yani Km 2 mati sudah 2 minggu. Area menjadi gelap dan rawan kecelakaan serta kriminalitas.', 'kategori_id' => 1, 'sentimen' => 'Normal'],
-            ['judul' => 'Banjir Rutin di Kelurahan Basirih', 'isi' => 'Setiap hujan deras, Kelurahan Basirih selalu terendam banjir. Drainase tersumbat dan tidak pernah dibersihkan. Mohon perhatian serius dari DPRD.', 'kategori_id' => 5, 'sentimen' => 'Darurat'],
-            ['judul' => 'Keamanan di Gang Sempit', 'isi' => 'Beberapa kali terjadi pencurian di gang-gang sempit kelurahan kami. Kami mohon perhatian pihak terkait untuk meningkatkan patrol keamanan.', 'kategori_id' => 4, 'sentimen' => 'Perlu Perhatian'],
-            ['judul' => 'Pelayanan Administrasi Lambat', 'isi' => 'Mengurus surat keterangan di kelurahan membutuhkan waktu berhari-hari. Pelayanannya sangat lambat dan petugas sering tidak ada di tempat.', 'kategori_id' => 7, 'sentimen' => 'Normal'],
-            ['judul' => 'Bantuan Sosial Tidak Tepat Sasaran', 'isi' => 'Banyak warga miskin yang tidak mendapat bantuan sosial, sementara yang mampu justru menerima. Mohon data penerima bantuan diperbarui.', 'kategori_id' => 6, 'sentimen' => 'Perlu Perhatian'],
+        // Load data from AI training set to make complaints realistic
+        $trainingDataPath = base_path('ai-service/data/training_data.json');
+        $kategoriMap = KategoriPengaduan::all()->keyBy('nama');
+        
+        $sampleData = [
+            ['teks' => 'Jalan rusak parah', 'kategori' => 'Infrastruktur', 'sentimen' => 'Negatif', 'urgensi' => 'Perlu Perhatian']
         ];
+        
+        if (file_exists($trainingDataPath)) {
+            $jsonData = json_decode(file_get_contents($trainingDataPath), true);
+            if (is_array($jsonData) && count($jsonData) > 0) {
+                $sampleData = $jsonData;
+            }
+        }
 
-        $statuses = ['Diterima', 'Diverifikasi', 'Didisposisi', 'Diproses', 'Selesai'];
-
-        foreach ($judulPengaduan as $idx => $p) {
+        $faker = \Faker\Factory::create('id_ID');
+        $statuses = ['Diterima', 'Diverifikasi', 'Didisposisi', 'Diproses', 'Selesai', 'Ditolak'];
+        
+        for ($i = 0; $i < 150; $i++) {
+            $sample = $sampleData[array_rand($sampleData)];
+            
             $kecKeys = array_keys($kecamatanKelurahan);
             $kec = $kecKeys[array_rand($kecKeys)];
             $kel = $kecamatanKelurahan[$kec][array_rand($kecamatanKelurahan[$kec])];
-            $status = $statuses[array_rand($statuses)];
+            
+            // Randomize status with weights (more towards Selesai for historical data)
+            $statusRand = rand(1, 100);
+            if ($statusRand <= 10) $status = 'Diterima';
+            elseif ($statusRand <= 20) $status = 'Diverifikasi';
+            elseif ($statusRand <= 30) $status = 'Didisposisi';
+            elseif ($statusRand <= 50) $status = 'Diproses';
+            elseif ($statusRand <= 55) $status = 'Ditolak';
+            else $status = 'Selesai';
+
+            // Randomize created_at (past 90 days)
+            $createdAt = now()->subDays(rand(0, 90))->subHours(rand(0, 23))->subMinutes(rand(0, 59));
+            
+            // Limit text for title
+            $judul = explode(' ', $sample['teks']);
+            $judul = count($judul) > 6 ? implode(' ', array_slice($judul, 0, 6)) . '...' : $sample['teks'];
+
+            $kategoriModel = $kategoriMap->get($sample['kategori']);
+            $kategoriId = $kategoriModel ? $kategoriModel->id : 1;
 
             $pengaduan = Pengaduan::create([
-                'ticket_number' => 'SIAP-' . now()->format('Ymd') . '-' . str_pad($idx + 1, 4, '0', STR_PAD_LEFT),
-                'nama_pelapor' => 'Warga ' . ($idx + 1),
-                'nik' => '637101010180' . str_pad($idx + 10, 4, '0', STR_PAD_LEFT),
-                'jenis_kelamin' => $idx % 2 == 0 ? 'Laki-laki' : 'Perempuan',
-                'no_hp' => '08' . rand(1000000000, 9999999999),
-                'email' => 'warga' . ($idx + 1) . '@gmail.com',
+                'ticket_number' => 'SIAP-' . $createdAt->format('Ymd') . '-' . str_pad($i + 1, 4, '0', STR_PAD_LEFT),
+                'nama_pelapor' => $faker->name,
+                'nik' => $faker->nik,
+                'jenis_kelamin' => rand(0, 1) ? 'Laki-laki' : 'Perempuan',
+                'no_hp' => $faker->phoneNumber,
+                'email' => $faker->unique()->safeEmail,
                 'kecamatan' => $kec,
                 'kelurahan' => $kel,
-                'judul' => $p['judul'],
-                'isi' => $p['isi'],
-                'kategori_id' => $p['kategori_id'],
-                'ai_kategori' => KategoriPengaduan::find($p['kategori_id'])->nama,
+                'judul' => ucfirst($judul),
+                'isi' => $sample['teks'] . ' ' . $faker->sentence(rand(3, 8)),
+                'kategori_id' => $kategoriId,
+                'ai_kategori' => $sample['kategori'],
                 'ai_confidence' => rand(75, 98) / 100,
-                'ai_sentimen' => $p['sentimen'],
-                'ai_urgensi' => $p['sentimen'],
+                'ai_sentimen' => $sample['sentimen'],
+                'ai_urgensi' => $sample['urgensi'],
                 'status' => $status,
                 'komisi_id' => rand(1, 4),
                 'rating' => $status === 'Selesai' ? rand(3, 5) : null,
+                'komentar_rating' => $status === 'Selesai' && rand(0, 1) ? 'Terima kasih atas pelayanannya yang cepat.' : null,
+                'created_at' => $createdAt,
+                'updated_at' => $createdAt,
             ]);
 
-            // Add follow-up for non-Diterima
+            // Add history tracking based on status
             if ($status !== 'Diterima') {
                 TindakLanjut::create([
                     'pengaduan_id' => $pengaduan->id,
                     'user_id' => $stafUsers[0]->id,
                     'status' => 'Diverifikasi',
-                    'catatan' => 'Pengaduan telah diverifikasi dan diteruskan.',
-                    'tanggal' => now()->subDays(rand(1, 10)),
+                    'catatan' => 'Pengaduan telah diverifikasi kelengkapannya.',
+                    'tanggal' => (clone $createdAt)->addHours(rand(1, 24)),
+                ]);
+            }
+            if (in_array($status, ['Diproses', 'Selesai'])) {
+                TindakLanjut::create([
+                    'pengaduan_id' => $pengaduan->id,
+                    'user_id' => $stafUsers[0]->id,
+                    'status' => 'Diproses',
+                    'catatan' => 'Sedang dalam koordinasi dengan dinas atau komisi terkait.',
+                    'tanggal' => (clone $createdAt)->addDays(rand(3, 7)),
+                ]);
+            }
+            if ($status === 'Selesai') {
+                TindakLanjut::create([
+                    'pengaduan_id' => $pengaduan->id,
+                    'user_id' => $stafUsers[0]->id,
+                    'status' => 'Selesai',
+                    'catatan' => 'Aspirasi telah diselesaikan dan menjadi bahan RDP komisi. Terima kasih.',
+                    'tanggal' => (clone $createdAt)->addDays(rand(7, 14)),
+                ]);
+            }
+            if ($status === 'Ditolak') {
+                TindakLanjut::create([
+                    'pengaduan_id' => $pengaduan->id,
+                    'user_id' => $stafUsers[0]->id,
+                    'status' => 'Ditolak',
+                    'catatan' => 'Mohon maaf, laporan diluar kewenangan atau mengandung unsur SARA.',
+                    'tanggal' => (clone $createdAt)->addHours(rand(12, 48)),
                 ]);
             }
         }

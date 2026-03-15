@@ -145,9 +145,6 @@
                 <a href="{{ route('staf.jadwal.index') }}" class="sidebar-link {{ request()->routeIs('staf.jadwal.*') ? 'active' : '' }}">
                     <span class="icon">📅</span> Jadwal Rapat
                 </a>
-                <a href="{{ route('staf.berita.index') }}" class="sidebar-link {{ request()->routeIs('staf.berita.*') ? 'active' : '' }}">
-                    <span class="icon">📰</span> Kelola Berita
-                </a>
             @elseif(auth()->user()->role === 'anggota')
                 <a href="{{ route('anggota.dashboard') }}" class="sidebar-link {{ request()->routeIs('anggota.dashboard') ? 'active' : '' }}">
                     <span class="icon">📊</span> Dashboard

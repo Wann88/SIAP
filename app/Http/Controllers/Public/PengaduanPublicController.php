@@ -7,6 +7,8 @@ use App\Models\Pengaduan;
 use App\Models\KategoriPengaduan;
 use App\Services\TicketService;
 use App\Services\AIClassificationService;
+use App\Mail\PengaduanMessenger;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 
 class PengaduanPublicController extends Controller
@@ -87,6 +89,15 @@ class PengaduanPublicController extends Controller
                     'file_type' => $file->getClientMimeType(),
                     'file_size' => $file->getSize(),
                 ]);
+            }
+        }
+
+        // === SEND NOTIFICATION EMAIL ===
+        if ($pengaduan->email) {
+            try {
+                Mail::to($pengaduan->email)->send(new PengaduanMessenger($pengaduan));
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::error('Mail Error: ' . $e->getMessage());
             }
         }
 

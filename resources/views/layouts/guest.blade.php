@@ -166,7 +166,6 @@
                 <a href="{{ route('profil-anggota.index') }}" class="nav-link {{ request()->routeIs('profil-anggota.*') ? 'active' : '' }}">Anggota DPRD</a>
                 <a href="{{ route('pengaduan.tracking') }}" class="nav-link {{ request()->routeIs('pengaduan.tracking') ? 'active' : '' }}">Cek Pengaduan</a>
                 <a href="{{ route('kalender') }}" class="nav-link {{ request()->routeIs('kalender') ? 'active' : '' }}">Kalender</a>
-                <a href="{{ route('berita.index') }}" class="nav-link {{ request()->routeIs('berita.*') ? 'active' : '' }}">Berita</a>
                 @auth
                     <a href="{{ match(auth()->user()->role) { 'admin' => route('admin.dashboard'), 'staf' => route('staf.dashboard'), 'anggota' => route('anggota.dashboard') } }}" class="nav-link">Dashboard</a>
                 @endauth
@@ -209,10 +208,72 @@
     {{-- CONTENT --}}
     @yield('content')
 
-    {{-- FOOTER --}}
-    <footer>
-        <p>&copy; {{ date('Y') }} SIAP-DPRD — Sistem Aspirasi dan Pengaduan DPRD Kota Banjarmasin</p>
-        <p style="margin-top: 0.5rem;">Dibangun untuk transparansi dan pelayanan publik yang lebih baik.</p>
+    {{-- FOOTER MASA KINI --}}
+    <footer style="background-color: #2c3e50; color: #ecf0f1; padding: 4rem 1rem 2rem; margin-top: 4rem;">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 3rem; margin-bottom: 2rem;">
+            
+            {{-- Tentang --}}
+            <div>
+                <h3 style="color: #fff; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: bold; position: relative;">
+                    SIAP-DPRD
+                    <div style="position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px; background: #3498db; border-radius: 2px;"></div>
+                </h3>
+                <p style="color: #bdc3c7; line-height: 1.6; font-size: 0.95rem;">
+                    Sistem Aspirasi dan Pengaduan (SIAP) adalah platform resmi DPRD Kota Banjarmasin untuk menjembatani suara masyarakat dengan para wakil rakyat secara transparan, responsif, dan terpercaya.
+                </p>
+            </div>
+
+            {{-- Kontak Kami --}}
+            <div>
+                <h3 style="color: #fff; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: bold; position: relative;">
+                    Hubungi Kami
+                    <div style="position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px; background: #3498db; border-radius: 2px;"></div>
+                </h3>
+                <ul style="list-style: none; padding: 0; margin: 0; color: #bdc3c7; font-size: 0.95rem;">
+                    <li style="display: flex; align-items: flex-start; margin-bottom: 1rem;">
+                        <span style="margin-right: 10px; font-size: 1.1rem;">📍</span>
+                        <span style="line-height: 1.5;">Jl. Lambung Mangkurat No.18, Kertak Baru Ilir, Kec. Banjarmasin Tengah, Kota Banjarmasin, Kalimantan Selatan 70111</span>
+                    </li>
+                    <li style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <span style="margin-right: 10px; font-size: 1.1rem;">📞</span>
+                        <span>(0511) 3354436</span>
+                    </li>
+                    <li style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <span style="margin-right: 10px; font-size: 1.1rem;">✉️</span>
+                        <span>aspirasi@dprd-banjarmasin.go.id</span>
+                    </li>
+                </ul>
+            </div>
+
+            {{-- Jam Operasional --}}
+            <div>
+                <h3 style="color: #fff; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: bold; position: relative;">
+                    Jam Operasional & Layanan
+                    <div style="position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px; background: #e74c3c; border-radius: 2px;"></div>
+                </h3>
+                <ul style="list-style: none; padding: 0; margin: 0; color: #bdc3c7; font-size: 0.95rem;">
+                    <li style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <span>Senin - Kamis:</span>
+                        <span style="color: #fff;">08:00 - 16:00 WITA</span>
+                    </li>
+                    <li style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <span>Jumat:</span>
+                        <span style="color: #fff;">08:00 - 11:30 WITA</span>
+                    </li>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Sabtu & Minggu:</span>
+                        <span style="color: #e74c3c; font-weight: bold;">Tutup</span>
+                    </li>
+                    <li style="margin-top: 1rem; font-size: 0.85rem; color: #95a5a6; font-style: italic;">
+                        * Layanan pelaporan online SIAP beroperasi 24/7.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="container" style="text-align: center; color: #7f8c8d; font-size: 0.9rem;">
+            <p>&copy; {{ date('Y') }} Sekretariat DPRD Kota Banjarmasin. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.min.js"></script>

@@ -43,12 +43,6 @@ class BerandaController extends Controller
             ->sortByDesc(fn($a) => $a->skorKinerjaTerbaru?->skor_total ?? 0)
             ->take(5);
 
-        // Berita terbaru
-        $beritaTerbaru = Berita::published()
-            ->orderByDesc('tanggal_publish')
-            ->limit(3)
-            ->get();
-
         // Pengaduan per status
         $pengaduanPerStatus = Pengaduan::select('status', DB::raw('COUNT(*) as total'))
             ->groupBy('status')
@@ -64,7 +58,7 @@ class BerandaController extends Controller
 
         return view('public.beranda', compact(
             'totalPengaduan', 'pengaduanSelesai', 'persenTindakLanjut',
-            'trenHarian', 'topikTerbanyak', 'topAnggota', 'beritaTerbaru',
+            'trenHarian', 'topikTerbanyak', 'topAnggota',
             'pengaduanPerStatus', 'pengaduanPerKecamatan'
         ));
     }

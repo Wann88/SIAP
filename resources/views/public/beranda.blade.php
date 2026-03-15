@@ -87,24 +87,7 @@
         </div>
     </div>
 
-    {{-- BERITA TERBARU --}}
-    @if($beritaTerbaru->count() > 0)
-    <div class="card" style="margin-top: 1.25rem;">
-        <div class="card-header">
-            <h3 class="card-title">📰 Berita & Pengumuman Terbaru</h3>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
-            @foreach($beritaTerbaru as $berita)
-            <div style="padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
-                <span class="badge badge-blue">{{ $berita->kategori }}</span>
-                <h4 style="font-size: 1rem; font-weight: 700; margin: 0.5rem 0 0.25rem;">{{ $berita->judul }}</h4>
-                <p style="font-size: 0.8rem; color: #64748b;">{{ $berita->tanggal_publish?->format('d M Y') }}</p>
-                <p style="font-size: 0.85rem; color: #475569; margin-top: 0.5rem;">{!! Str::limit(strip_tags($berita->isi), 120) !!}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
+
 
     {{-- STATUS BREAKDOWN --}}
     <div class="card" style="margin-top: 1.25rem;">

@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Laporan Sentimen Pengaduan (AI)')
+@section('title', 'Laporan Sentimen Pengaduan')
 @section('content')
 <div class="card" style="margin-bottom: 1rem;">
     <form method="GET" style="display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap;">
@@ -25,7 +25,7 @@
 </div>
 <div class="card" style="margin-top: 1rem;">
     <h3 class="card-title" style="margin-bottom: 0.75rem;">📋 Data Lengkap ({{ $data->count() }})</h3>
-    <div class="table-wrapper"><table><thead><tr><th>Tiket</th><th>Judul</th><th>Kategori AI</th><th>Sentimen</th><th>Urgensi</th><th>Tanggal</th></tr></thead>
+    <div class="table-wrapper"><table><thead><tr><th>Tiket</th><th>Judul</th><th>Kategori Laporan</th><th>Sentimen</th><th>Urgensi</th><th>Tanggal</th></tr></thead>
     <tbody>@foreach($data as $p)<tr>
         <td style="font-weight:600;">{{ $p->ticket_number }}</td><td>{{ Str::limit($p->judul, 40) }}</td>
         <td><span class="badge badge-blue">{{ $p->ai_kategori }}</span></td>

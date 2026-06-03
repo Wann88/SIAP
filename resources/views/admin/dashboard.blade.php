@@ -16,7 +16,7 @@
 <div class="grid-2">
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title">👥 User Terbaru</h3>
+            <h3 class="card-title">👥 Anggota Terbaru</h3>
             <a href="{{ route('admin.users.index') }}" class="btn btn-outline btn-sm">Lihat Semua</a>
         </div>
         <table>

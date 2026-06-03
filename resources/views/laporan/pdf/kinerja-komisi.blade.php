@@ -10,7 +10,7 @@
             <th class="text-center">Avg Kehadiran</th>
             <th class="text-center">Total Kegiatan</th>
             <th class="text-center">Total Pengaduan</th>
-            <th class="text-center">Avg Skor AI</th>
+            <th class="text-center">Avg Skor Kinerja</th>
         </tr>
     </thead>
     <tbody>

@@ -17,7 +17,7 @@
                 @if($pengaduan->kategori)
                     <span class="badge badge-blue">{{ $pengaduan->kategori->nama }}</span>
                 @elseif($pengaduan->ai_kategori)
-                    <span class="badge badge-blue">{{ $pengaduan->ai_kategori }} <small>(AI)</small></span>
+                    <span class="badge badge-blue">{{ $pengaduan->ai_kategori }}</span>
                 @else
                     <span class="badge badge-secondary">-</span>
                 @endif

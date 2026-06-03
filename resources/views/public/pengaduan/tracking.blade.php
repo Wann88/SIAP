@@ -85,7 +85,7 @@
                 <p style="font-weight: 600;">{{ $pengaduan->created_at->format('d M Y, H:i') }}</p>
             </div>
             <div>
-                <p style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.25rem;">Kategori (AI)</p>
+                <p style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.25rem;">Kategori Laporan</p>
                 <p style="font-weight: 600;">{{ $pengaduan->ai_kategori ?? $pengaduan->kategori?->nama ?? '-' }}</p>
             </div>
             <div>
@@ -100,21 +100,64 @@
             <p style="color: #475569; font-size: 0.95rem; line-height: 1.6;">{{ $pengaduan->isi }}</p>
         </div>
 
-        {{-- TIMELINE --}}
-        <h4 style="font-size: 1.1rem; font-weight: 800; margin: 2rem 0 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-            <span>📌</span> Riwayat Penanganan
-        </h4>
+        @php
+            $timelineItems = collect();
+
+            foreach($pengaduan->tindakLanjut as $tl) {
+                $timelineItems->push([
+                    'title' => $tl->status,
+                    'color' => '#2563eb',
+                    'catatan' => $tl->catatan,
+                    'user' => $tl->user?->name ?? 'Sistem',
+                    'created_at' => $tl->created_at,
+                ]);
+            }
+
+            foreach($pengaduan->disposisi as $disp) {
+                // Sembunyikan catatan untuk disposisi otomatis agar tidak duplikat dengan catatan verifikasi
+                $catatan = $disp->komisi_asal_id ? $disp->alasan : null;
+
+                $timelineItems->push([
+                    'title' => 'Didisposisi ke ' . ($disp->komisiTujuan->nama ?? 'Komisi'),
+                    'color' => '#7c3aed',
+                    'catatan' => $catatan,
+                    'user' => $disp->user?->name ?? 'Sistem',
+                    'created_at' => $disp->created_at,
+                ]);
+            }
+
+            $getWeight = function($title) {
+                if (str_starts_with($title, 'Didisposisi')) return 2;
+                if ($title === 'Diverifikasi') return 1;
+                if ($title === 'Diproses') return 3;
+                if ($title === 'Selesai') return 4;
+                if ($title === 'Ditolak') return -1;
+                return 0;
+            };
+
+            $timelineItems = $timelineItems->sort(function($a, $b) use ($getWeight) {
+                $timeA = $a['created_at']->timestamp;
+                $timeB = $b['created_at']->timestamp;
+                if ($timeA !== $timeB) {
+                    return $timeB <=> $timeA;
+                }
+                return $getWeight($b['title']) <=> $getWeight($a['title']);
+            });
+        @endphp
+
         <div class="timeline">
-            @foreach($pengaduan->tindakLanjut->sortByDesc('created_at') as $tl)
+            @foreach($timelineItems as $item)
             <div class="timeline-item">
                 <div class="timeline-dot active"></div>
                 <div class="timeline-content">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                        <h4 style="color: #2563eb;">{{ $tl->status }}</h4>
-                        <span style="font-size: 0.75rem; color: #94a3b8;">{{ $tl->created_at->format('d M Y, H:i') }}</span>
+                        <h4 style="color: {{ $item['color'] }};">{{ $item['title'] }}</h4>
+                        <span style="font-size: 0.75rem; color: #94a3b8;">{{ $item['created_at']->format('d M Y, H:i') }}</span>
                     </div>
-                    <p style="margin-top: 0.5rem;">{{ $tl->keterangan }}</p>
-                    <p style="font-size: 0.75rem; font-weight: 600; color: #64748b; margin-top: 0.5rem;">Petugas: {{ $tl->user?->name ?? 'Sistem' }}</p>
+                    @if($item['catatan'])
+                        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">{{ $item['catatan'] }}</p>
+                    @endif
+                    <p style="font-size: 0.75rem; font-weight: 600; color: #64748b; margin-top: 0.5rem;">Petugas: {{ $item['user'] }}</p>
                 </div>
             </div>
             @endforeach
@@ -125,7 +168,7 @@
                         <h4 style="color: #64748b;">Laporan Diterima</h4>
                         <span style="font-size: 0.75rem; color: #94a3b8;">{{ $pengaduan->created_at->format('d M Y, H:i') }}</span>
                     </div>
-                    <p>Pengaduan berhasil masuk ke sistem SIAP-DPRD.</p>
+                    <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Pengaduan berhasil masuk ke sistem SIAP-DPRD.</p>
                 </div>
             </div>
         </div>

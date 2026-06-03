@@ -1,11 +1,11 @@
 @extends('layouts.admin')
-@section('title', 'Tambah User')
+@section('title', 'Tambah Anggota')
 
 @section('content')
 <a href="{{ route('admin.users.index') }}" class="btn btn-outline btn-sm" style="margin-bottom: 1rem;">← Kembali</a>
 
 <div class="card" style="max-width: 700px;">
-    <h3 class="card-title" style="margin-bottom: 1.25rem;">Tambah User Baru</h3>
+    <h3 class="card-title" style="margin-bottom: 1.25rem;">Tambah Anggota Baru</h3>
     <form action="{{ route('admin.users.store') }}" method="POST">
         @csrf
         <div class="form-grid">

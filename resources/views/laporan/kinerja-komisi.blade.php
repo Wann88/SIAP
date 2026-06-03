@@ -13,7 +13,7 @@
 <div class="card"><h3 class="card-title">📊 Perbandingan Kinerja Antar Komisi</h3><div id="chartKinerja" style="height: 320px;"></div></div>
 <div class="card" style="margin-top: 1rem;">
     <h3 class="card-title" style="margin-bottom: 0.75rem;">📋 Rekap Kinerja</h3>
-    <table><thead><tr><th>Komisi</th><th style="text-align:center;">Anggota</th><th style="text-align:center;">Rat. Kehadiran</th><th style="text-align:center;">Total Kegiatan</th><th style="text-align:center;">Total Pengaduan</th><th style="text-align:center;">Rat. Skor AI</th><th>Grade</th></tr></thead>
+    <table><thead><tr><th>Komisi</th><th style="text-align:center;">Anggota</th><th style="text-align:center;">Rat. Kehadiran</th><th style="text-align:center;">Total Kegiatan</th><th style="text-align:center;">Total Pengaduan</th><th style="text-align:center;">Rat. Skor Kinerja</th><th>Grade</th></tr></thead>
     <tbody>@foreach($data as $d)
     @php $grade = match(true) { $d['rata_skor'] >= 80 => ['A','badge-green'], $d['rata_skor'] >= 60 => ['B','badge-blue'], $d['rata_skor'] >= 40 => ['C','badge-yellow'], default => ['D','badge-red'] }; @endphp
     <tr>
@@ -27,7 +27,7 @@
 <script>
 new ApexCharts(document.querySelector("#chartKinerja"), {
     chart: { type: 'radar', height: 320, fontFamily: 'Inter' },
-    series: [{ name: 'Kehadiran %', data: @json(collect($data)->pluck('rata_kehadiran')) }, { name: 'Skor AI', data: @json(collect($data)->pluck('rata_skor')) }],
+    series: [{ name: 'Kehadiran %', data: @json(collect($data)->pluck('rata_kehadiran')) }, { name: 'Skor Kinerja', data: @json(collect($data)->pluck('rata_skor')) }],
     xaxis: { categories: @json(collect($data)->pluck('komisi')) }, colors: ['#2563eb', '#22c55e'],
 }).render();
 </script>

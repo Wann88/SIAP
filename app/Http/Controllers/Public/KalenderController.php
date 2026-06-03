@@ -10,7 +10,6 @@ class KalenderController extends Controller
     public function index()
     {
         $jadwal = JadwalRapat::with('komisi')
-            ->where('tanggal', '>=', now()->startOfMonth()->subMonths(1))
             ->orderBy('tanggal')
             ->get();
 

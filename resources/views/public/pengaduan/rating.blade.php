@@ -13,7 +13,7 @@
             @csrf
             <div class="form-group">
                 <label class="form-label">Nomor Tiket atau NIK *</label>
-                <input type="text" name="search" class="form-input" value="{{ old('search') }}" required>
+                <input type="text" name="search" class="form-input" value="{{ request('search', old('search')) }}" {{ request('search') ? 'readonly' : '' }} required>
             </div>
             <div class="form-group">
                 <label class="form-label">Penilaian *</label>

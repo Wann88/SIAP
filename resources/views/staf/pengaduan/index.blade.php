@@ -38,7 +38,7 @@
         <table>
             <thead>
                 <tr>
-                    <th>Tiket</th><th>Pelapor</th><th>Judul</th><th>Kategori AI</th><th>Confidence</th><th>Sentimen</th><th>Status</th><th>Komisi</th><th>Tanggal</th><th></th>
+                    <th>Tiket</th><th>Pelapor</th><th>Judul</th><th>Kategori Sistem</th><th>Akurasi</th><th>Sentimen</th><th>Status</th><th>Komisi</th><th>Tanggal</th><th></th>
                 </tr>
             </thead>
             <tbody>

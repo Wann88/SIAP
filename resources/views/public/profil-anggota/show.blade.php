@@ -52,15 +52,15 @@
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
             <div style="text-align: center; padding: 1rem; background: #eff6ff; border-radius: 12px;">
                 <div style="font-size: 1.25rem; font-weight: 800; color: #2563eb;">{{ number_format($skorTerbaru->kehadiran_persen, 1) }}%</div>
-                <div style="font-size: 0.75rem; color: #64748b;">Kehadiran (40%)</div>
+                <div style="font-size: 0.75rem; color: #64748b;">Kehadiran </div>
             </div>
             <div style="text-align: center; padding: 1rem; background: #f0fdf4; border-radius: 12px;">
                 <div style="font-size: 1.25rem; font-weight: 800; color: #16a34a;">{{ $skorTerbaru->kegiatan_count }}</div>
-                <div style="font-size: 0.75rem; color: #64748b;">Kegiatan (30%)</div>
+                <div style="font-size: 0.75rem; color: #64748b;">Kegiatan </div>
             </div>
             <div style="text-align: center; padding: 1rem; background: #faf5ff; border-radius: 12px;">
                 <div style="font-size: 1.25rem; font-weight: 800; color: #9333ea;">{{ number_format($skorTerbaru->respons_rate, 1) }}%</div>
-                <div style="font-size: 0.75rem; color: #64748b;">Respons Rate (30%)</div>
+                <div style="font-size: 0.75rem; color: #64748b;">Respons Rate </div>
             </div>
         </div>
     </div>

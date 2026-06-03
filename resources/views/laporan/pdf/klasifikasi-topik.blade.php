@@ -1,4 +1,4 @@
-@extends('laporan.layouts.pdf', ['title' => 'Laporan Klasifikasi Pengaduan per Topik (AI)', 'dari' => $dari, 'sampai' => $sampai])
+@extends('laporan.layouts.pdf', ['title' => 'Laporan Klasifikasi Pengaduan per Kategori', 'dari' => $dari, 'sampai' => $sampai])
 
 @section('pdf_content')
 <h3>Ringkasan per Topik</h3>
@@ -7,7 +7,7 @@
         <tr>
             <th>Topik / Kategori</th>
             <th class="text-center">Jumlah</th>
-            <th class="text-center">Avg Confidence</th>
+            <th class="text-center">Avg Akurasi</th>
         </tr>
     </thead>
     <tbody>
@@ -28,8 +28,8 @@
             <th width="30">No</th>
             <th>Tiket</th>
             <th>Judul</th>
-            <th>Topik AI</th>
-            <th class="text-center">Confidence</th>
+            <th>Kategori Laporan</th>
+            <th class="text-center">Akurasi</th>
             <th>Tanggal</th>
         </tr>
     </thead>

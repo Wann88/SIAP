@@ -154,6 +154,33 @@ class DatabaseSeeder extends Seeder
             $kategoriModel = $kategoriMap->get($sample['kategori']);
             $kategoriId = $kategoriModel ? $kategoriModel->id : 1;
 
+            // Map category to Komisi ID
+            $kategoriNama = $sample['kategori'];
+            $komisiId = 1;
+            switch ($kategoriNama) {
+                case 'Keamanan':
+                case 'Pelayanan Publik':
+                    $komisiId = 1;
+                    break;
+                case 'Ekonomi':
+                    $komisiId = 2;
+                    break;
+                case 'Infrastruktur':
+                case 'Lingkungan':
+                case 'Lingkungan Hidup':
+                case 'Transportasi':
+                    $komisiId = 3;
+                    break;
+                case 'Kesehatan':
+                case 'Pendidikan':
+                case 'Sosial':
+                case 'Sosial & Kesejahteraan':
+                    $komisiId = 4;
+                    break;
+                default:
+                    $komisiId = 1;
+            }
+
             $pengaduan = Pengaduan::create([
                 'ticket_number' => 'SIAP-' . $createdAt->format('Ymd') . '-' . str_pad($i + 1, 4, '0', STR_PAD_LEFT),
                 'nama_pelapor' => $faker->name,
@@ -164,14 +191,14 @@ class DatabaseSeeder extends Seeder
                 'kecamatan' => $kec,
                 'kelurahan' => $kel,
                 'judul' => ucfirst($judul),
-                'isi' => $sample['teks'] . ' ' . $faker->sentence(rand(3, 8)),
+                'isi' => $sample['teks'],
                 'kategori_id' => $kategoriId,
                 'ai_kategori' => $sample['kategori'],
                 'ai_confidence' => rand(75, 98) / 100,
                 'ai_sentimen' => $sample['sentimen'],
                 'ai_urgensi' => $sample['urgensi'],
                 'status' => $status,
-                'komisi_id' => rand(1, 4),
+                'komisi_id' => in_array($status, ['Diterima', 'Ditolak']) ? null : $komisiId,
                 'rating' => $status === 'Selesai' ? rand(3, 5) : null,
                 'komentar_rating' => $status === 'Selesai' && rand(0, 1) ? 'Terima kasih atas pelayanannya yang cepat.' : null,
                 'created_at' => $createdAt,

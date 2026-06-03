@@ -110,15 +110,37 @@
 
     {{-- PETA SEBARAN PENGADUAN --}}
     <div class="card" style="margin-top: 1.25rem;">
-        <div class="card-header">
-            <h3 class="card-title">🗺️ Peta Sebaran Pengaduan per Kecamatan</h3>
+        <div class="card-header" style="flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem; margin-bottom: 1.25rem;">
+            <h3 class="card-title">🗺️ Peta Interaktif & Sebaran Pengaduan per Kecamatan</h3>
             <div style="display:flex; gap: 1rem; align-items: center; font-size: 0.75rem;">
                 <span style="display:flex; align-items:center; gap: 0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#22c55e; display:inline-block;"></span> Rendah</span>
                 <span style="display:flex; align-items:center; gap: 0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#f59e0b; display:inline-block;"></span> Sedang</span>
                 <span style="display:flex; align-items:center; gap: 0.3rem;"><span style="width:12px; height:12px; border-radius:50%; background:#ef4444; display:inline-block;"></span> Tinggi</span>
             </div>
         </div>
-        <div id="petaKecamatan" style="height: 420px; border-radius: 12px; overflow: hidden; z-index: 1;"></div>
+
+        <!-- Category Filters Above Map -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+            <button onclick="filterMap('All')" class="map-filter-btn active" data-category="All">🌐 Semua</button>
+            <button onclick="filterMap('Infrastruktur')" class="map-filter-btn" data-category="Infrastruktur">🏗️ Infrastruktur</button>
+            <button onclick="filterMap('Kesehatan')" class="map-filter-btn" data-category="Kesehatan">🏥 Kesehatan</button>
+            <button onclick="filterMap('Pendidikan')" class="map-filter-btn" data-category="Pendidikan">🎓 Pendidikan</button>
+            <button onclick="filterMap('Ekonomi')" class="map-filter-btn" data-category="Ekonomi">🛍️ Ekonomi</button>
+            <button onclick="filterMap('Keamanan')" class="map-filter-btn" data-category="Keamanan">🛡️ Keamanan</button>
+            <button onclick="filterMap('Pelayanan Publik')" class="map-filter-btn" data-category="Pelayanan Publik">💼 Pelayanan Publik</button>
+        </div>
+
+        <div class="map-dashboard-grid">
+            <!-- Left Side: Leaflet Map -->
+            <div id="petaKecamatan" style="height: 480px; border-radius: 12px; overflow: hidden; z-index: 1; border: 1px solid #e2e8f0;"></div>
+            
+            <!-- Right Side: Kecamatan Detail Panel -->
+            <div id="kecamatanDetailPanel" style="background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #64748b; transition: all 0.3s; height: 480px; overflow-y: auto;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📍</div>
+                <h4 style="font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;">Pilih Kecamatan</h4>
+                <p style="font-size: 0.85rem; line-height: 1.5; max-width: 280px;">Klik salah satu penanda (marker) kecamatan di peta untuk melihat statistik dan laporan terbaru di wilayah tersebut.</p>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -143,6 +165,49 @@
         background: #2563eb;
         border-color: #2563eb;
         color: white;
+    }
+
+    /* ===== MAP INTERACTIVE DASHBOARD STYLES ===== */
+    .map-filter-btn {
+        padding: 0.45rem 1rem;
+        border: 2px solid #e2e8f0;
+        background: white;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-family: inherit;
+    }
+    .map-filter-btn:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+        background: #eff6ff;
+    }
+    .map-filter-btn.active {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: white;
+        box-shadow: 0 4px 10px rgba(37,99,235,0.25);
+    }
+    .map-dashboard-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1.5rem;
+        min-height: 480px;
+    }
+    @media (max-width: 992px) {
+        .map-dashboard-grid {
+            grid-template-columns: 1fr !important;
+            min-height: auto;
+        }
+        #petaKecamatan, #kecamatanDetailPanel {
+            height: 400px !important;
+        }
     }
 </style>
 @endsection
@@ -219,7 +284,7 @@
         plotOptions: { pie: { donut: { size: '55%' }}},
     }).render();
 
-    // ===== PETA LEAFLET — Sebaran Pengaduan per Kecamatan =====
+    // ===== PETA LEAFLET INTERAKTIF — Sebaran Pengaduan per Kecamatan =====
     const petaData = @json($pengaduanPerKecamatan);
 
     // Koordinat pusat tiap kecamatan di Banjarmasin
@@ -233,58 +298,185 @@
 
     const map = L.map('petaKecamatan', {
         center: [-3.3167, 114.5900],
-        zoom: 13,
+        zoom: 12.5,
         scrollWheelZoom: true,
         zoomControl: true,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
+    // Gunakan CartoDB Voyager yang bersih dan modern
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         maxZoom: 18,
     }).addTo(map);
 
-    // Hitung max untuk skala warna
-    const maxTotal = Math.max(...petaData.map(d => d.total), 1);
+    const markerGroup = L.layerGroup().addTo(map);
 
-    petaData.forEach(item => {
-        const coords = kecamatanCoords[item.kecamatan];
-        if (!coords) return;
+    function renderMarkers(category = 'All') {
+        markerGroup.clearLayers();
 
-        // Warna berdasarkan intensitas
-        let color, fillColor;
-        const ratio = item.total / maxTotal;
-        if (ratio > 0.6) {
-            color = '#dc2626'; fillColor = '#ef4444';
-        } else if (ratio > 0.3) {
-            color = '#d97706'; fillColor = '#f59e0b';
+        // Cari nilai maksimum untuk perbandingan rasio ukuran/warna
+        let maxVal = 1;
+        petaData.forEach(item => {
+            const val = category === 'All' ? item.total : (item.category_counts[category] || 0);
+            if (val > maxVal) maxVal = val;
+        });
+
+        petaData.forEach(item => {
+            const coords = kecamatanCoords[item.kecamatan];
+            if (!coords) return;
+
+            const val = category === 'All' ? item.total : (item.category_counts[category] || 0);
+            if (val === 0) return; // Sembunyikan kecamatan jika tidak ada laporan pada kategori terpilih
+
+            // Tentukan warna marker berdasarkan jumlah pengaduan
+            let color, fillColor;
+            const ratio = val / maxVal;
+            if (ratio > 0.6) {
+                color = '#dc2626'; fillColor = '#ef4444'; // Tinggi
+            } else if (ratio > 0.3) {
+                color = '#d97706'; fillColor = '#f59e0b'; // Sedang
+            } else {
+                color = '#16a34a'; fillColor = '#22c55e'; // Rendah
+            }
+
+            // Hitung ukuran radius lingkaran secara dinamis
+            const radius = Math.max(12, Math.min(val * 4, 30));
+
+            const circle = L.circleMarker(coords, {
+                radius: radius,
+                color: color,
+                fillColor: fillColor,
+                fillOpacity: 0.65,
+                weight: 2.5,
+            });
+
+            // Tampilkan tooltip saat kursor hover di atas penanda
+            circle.bindTooltip(`
+                <div style="font-family: 'Inter', sans-serif; font-size: 0.8rem; padding: 0.2rem 0.4rem;">
+                    <strong>${item.kecamatan}</strong><br>
+                    ${category === 'All' ? '' : '<span style="color: #2563eb; font-weight: 700;">' + category + '</span>: '}
+                    <strong>${val} Laporan</strong>
+                </div>
+            `, { direction: 'top', offset: [0, -5], opacity: 0.9 });
+
+            // Event saat marker diklik
+            circle.on('click', function () {
+                showKecamatanDetail(item);
+                map.setView(coords, 13);
+            });
+
+            circle.addTo(markerGroup);
+        });
+    }
+
+    function showKecamatanDetail(item) {
+        const panel = document.getElementById('kecamatanDetailPanel');
+        panel.style.textAlign = 'left';
+        panel.style.alignItems = 'flex-start';
+        panel.style.justifyContent = 'flex-start';
+        panel.style.color = '#1e293b';
+
+        // 1. Status Breakdown
+        let statusHtml = '';
+        const statuses = ['Diterima', 'Diverifikasi', 'Didisposisi', 'Diproses', 'Selesai', 'Ditolak'];
+        const statusColors = {
+            'Diterima': 'badge-blue',
+            'Diverifikasi': 'badge-yellow',
+            'Didisposisi': 'badge-purple',
+            'Diproses': 'badge-orange',
+            'Selesai': 'badge-green',
+            'Ditolak': 'badge-red'
+        };
+
+        statuses.forEach(status => {
+            const count = item.status_counts[status] || 0;
+            if (count > 0) {
+                statusHtml += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; font-size: 0.85rem;">
+                        <span class="badge ${statusColors[status]}">${status}</span>
+                        <strong style="color: #475569;">${count}</strong>
+                    </div>
+                `;
+            }
+        });
+
+        // 2. Category Breakdown (Progress Bars)
+        let categoryHtml = '';
+        const sortedCats = Object.keys(item.category_counts).sort((a, b) => item.category_counts[b] - item.category_counts[a]);
+        sortedCats.forEach(cat => {
+            const count = item.category_counts[cat];
+            const pct = Math.round((count / item.total) * 100);
+            categoryHtml += `
+                <div style="margin-bottom: 0.75rem;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                        <span style="font-weight: 600; color: #475569;">${cat}</span>
+                        <span style="color: #64748b;">${count} (${pct}%)</span>
+                    </div>
+                    <div style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                        <div style="width: ${pct}%; height: 100%; background: #2563eb; border-radius: 999px;"></div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // 3. Recent 3 Complaints
+        let recentHtml = '';
+        if (item.recent_complaints && item.recent_complaints.length > 0) {
+            item.recent_complaints.forEach(c => {
+                const badgeColor = statusColors[c.status] || 'badge-gray';
+                recentHtml += `
+                    <div style="padding: 0.75rem; background: white; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 0.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                            <span style="font-size: 0.7rem; font-weight: 700; color: #94a3b8;">${c.ticket_number}</span>
+                            <span class="badge ${badgeColor}" style="font-size: 0.65rem; padding: 0.1rem 0.5rem;">${c.status}</span>
+                        </div>
+                        <p style="font-size: 0.8rem; font-weight: 700; color: #1e293b; line-height: 1.4; margin-bottom: 0.25rem;">${c.judul}</p>
+                        <span style="font-size: 0.7rem; color: #64748b;">${c.tanggal}</span>
+                    </div>
+                `;
+            });
         } else {
-            color = '#16a34a'; fillColor = '#22c55e';
+            recentHtml = '<p style="font-size: 0.8rem; color: #64748b; font-style: italic;">Tidak ada laporan terbaru.</p>';
         }
 
-        // Radius proporsional
-        const radius = Math.max(400, Math.min(item.total * 80, 1200));
-
-        const circle = L.circleMarker(coords, {
-            radius: Math.max(12, Math.min(item.total * 3, 35)),
-            color: color,
-            fillColor: fillColor,
-            fillOpacity: 0.65,
-            weight: 2.5,
-        }).addTo(map);
-
-        circle.bindPopup(`
-            <div style="font-family: Inter, sans-serif; min-width: 180px;">
-                <div style="font-size: 0.95rem; font-weight: 800; color: #1e293b; margin-bottom: 0.5rem;">
-                    📍 ${item.kecamatan}
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
-                    <div style="width: 36px; height: 36px; border-radius: 8px; background: ${fillColor}20; display: flex; align-items: center; justify-content: center;">
-                        <span style="font-size: 1.1rem; font-weight: 900; color: ${color};">${item.total}</span>
+        panel.innerHTML = `
+            <div style="width: 100%;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.75rem;">
+                    <span style="font-size: 1.5rem;">📍</span>
+                    <div>
+                        <h4 style="font-weight: 800; color: #1e293b; font-size: 1.05rem; line-height: 1.2;">${item.kecamatan}</h4>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #2563eb;">Total: ${item.total} Pengaduan</span>
                     </div>
-                    <span style="font-size: 0.8rem; color: #64748b;">Total Pengaduan</span>
+                </div>
+
+                <div style="margin-bottom: 1.25rem;">
+                    <h5 style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Status Pengaduan</h5>
+                    ${statusHtml}
+                </div>
+
+                <div style="margin-bottom: 1.25rem;">
+                    <h5 style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Distribusi Topik</h5>
+                    ${categoryHtml}
+                </div>
+
+                <div>
+                    <h5 style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Laporan Terbaru</h5>
+                    ${recentHtml}
                 </div>
             </div>
-        `, { className: 'leaflet-popup-custom' });
-    });
+        `;
+    }
+
+    function filterMap(category) {
+        document.querySelectorAll('.map-filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelector(`.map-filter-btn[data-category="${category}"]`).classList.add('active');
+
+        renderMarkers(category);
+    }
+
+    // Render penanda pertama kali
+    renderMarkers('All');
 </script>
 @endsection

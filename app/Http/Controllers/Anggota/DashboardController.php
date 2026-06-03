@@ -26,6 +26,59 @@ class DashboardController extends Controller
             ->limit(10)
             ->get();
 
-        return view('anggota.dashboard', compact('anggota', 'skorTerbaru', 'totalKegiatan', 'pengaduanKomisi'));
+        $komisiId = $anggota->komisi_id;
+
+        // Tentukan bidang kategori tugas per komisi
+        $allowedCategories = [
+            1 => ['Keamanan', 'Pelayanan Publik'],
+            2 => ['Ekonomi'],
+            3 => ['Infrastruktur', 'Lingkungan', 'Transportasi'],
+            4 => ['Kesehatan', 'Pendidikan', 'Sosial'],
+        ][$komisiId] ?? [];
+
+        // Ambil data statistik mentah dari database
+        $rawStats = Pengaduan::where('komisi_id', $komisiId)
+            ->selectRaw('COALESCE(ai_kategori, "Lainnya") as topik, COUNT(*) as total')
+            ->groupBy('topik')
+            ->get()
+            ->pluck('total', 'topik')
+            ->toArray();
+
+        // Bangun data statistik topik dengan memastikan semua bidang komisi tampil (walau 0)
+        $topikStats = collect($allowedCategories)->map(function ($cat) use ($rawStats) {
+            $count = $rawStats[$cat] ?? 0;
+            
+            // Gabungkan 'Lingkungan Hidup' ke 'Lingkungan'
+            if ($cat === 'Lingkungan' && isset($rawStats['Lingkungan Hidup'])) {
+                $count += $rawStats['Lingkungan Hidup'];
+            }
+            
+            // Gabungkan 'Sosial & Kesejahteraan' ke 'Sosial'
+            if ($cat === 'Sosial' && isset($rawStats['Sosial & Kesejahteraan'])) {
+                $count += $rawStats['Sosial & Kesejahteraan'];
+            }
+
+            return [
+                'topik' => $cat,
+                'total' => $count,
+            ];
+        });
+
+        // Ambil data urgensi dengan memastikan semua tingkat urgensi tampil (walau 0)
+        $rawUrgensi = Pengaduan::where('komisi_id', $komisiId)
+            ->selectRaw('COALESCE(ai_urgensi, "Normal") as urgensi, COUNT(*) as total')
+            ->groupBy('urgensi')
+            ->get()
+            ->pluck('total', 'urgensi')
+            ->toArray();
+
+        $urgensiStats = collect(['Normal', 'Perlu Perhatian', 'Darurat'])->map(function ($urg) use ($rawUrgensi) {
+            return [
+                'urgensi' => $urg,
+                'total' => $rawUrgensi[$urg] ?? 0,
+            ];
+        });
+
+        return view('anggota.dashboard', compact('anggota', 'skorTerbaru', 'totalKegiatan', 'pengaduanKomisi', 'topikStats', 'urgensiStats'));
     }
 }

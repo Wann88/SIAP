@@ -1,10 +1,10 @@
 @extends('layouts.admin')
-@section('title', 'Kelola Akun')
+@section('title', 'Manajemen Anggota')
 
 @section('content')
 <div class="card-header" style="margin-bottom: 1rem;">
     <h3></h3>
-    <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm">+ Tambah User</a>
+    <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm">+ Tambah Anggota</a>
 </div>
 
 <div class="card">

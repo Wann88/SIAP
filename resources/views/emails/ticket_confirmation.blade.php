@@ -35,7 +35,7 @@
             <p style="margin-bottom: 5px;">**Detail Laporan:**</p>
             <ul style="padding-left: 20px; margin-top: 0;">
                 <li><strong>Judul:</strong> {{ $pengaduan->judul }}</li>
-                <li><strong>Kategori (AI):</strong> {{ $pengaduan->ai_kategori ?? '-' }}</li>
+                <li><strong>Kategori:</strong> {{ $pengaduan->ai_kategori ?? '-' }}</li>
                 <li><strong>Tanggal:</strong> {{ $pengaduan->created_at->format('d M Y, H:i') }}</li>
             </ul>
 

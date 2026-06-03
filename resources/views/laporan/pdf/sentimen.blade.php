@@ -1,4 +1,4 @@
-@extends('laporan.layouts.pdf', ['title' => 'Laporan Sentimen Pengaduan (AI)', 'dari' => $dari, 'sampai' => $sampai])
+@extends('laporan.layouts.pdf', ['title' => 'Laporan Sentimen Pengaduan', 'dari' => $dari, 'sampai' => $sampai])
 
 @section('pdf_content')
 <h3>Statistik Sentimen & Urgensi</h3>

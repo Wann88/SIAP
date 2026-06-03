@@ -61,23 +61,82 @@ class PengaduanPublicController extends Controller
             'status' => 'Diterima',
         ]);
 
-        // === AI CLASSIFICATION ===
+        // === AI CLASSIFICATION & AUTOMATIC DISPOSITION ===
+        $kategoriNama = 'Lainnya';
+        $confidence = 1.0;
+        $sentimen = 'Netral';
+        $urgensi = 'Normal';
+        $isAI = false;
+
         try {
             $aiService = new AIClassificationService();
             $classification = $aiService->classify($validated['judul'] . '. ' . $validated['isi']);
 
             if ($classification) {
-                $pengaduan->update([
-                    'ai_kategori' => $classification['kategori'],
-                    'ai_confidence' => $classification['confidence'],
-                    'ai_sentimen' => $classification['sentimen'],
-                    'ai_urgensi' => $classification['urgensi'],
-                ]);
+                $kategoriNama = $classification['kategori'];
+                $confidence = $classification['confidence'];
+                $sentimen = $classification['sentimen'];
+                $urgensi = $classification['urgensi'];
+                $isAI = true;
             }
         } catch (\Exception $e) {
-            // AI service not available — continue without classification
             \Illuminate\Support\Facades\Log::info('AI Classification skipped: ' . $e->getMessage());
         }
+
+        // Fallback keyword-matching if AI is unavailable or fails
+        if (!$isAI) {
+            $fullText = strtolower($validated['judul'] . ' ' . $validated['isi']);
+            if (preg_match('/(jalan|jembatan|drainase|got|selokan|trotoar|aspal|rusak|sampah|sungai|pohon|tumbang|kebersihan|banjir)/', $fullText)) {
+                $kategoriNama = 'Infrastruktur';
+                $urgensi = 'Perlu Perhatian';
+            } elseif (preg_match('/(sekolah|guru|siswa|belajar|kelas|beasiswa|kuliah|puskesmas|obat|dokter|sakit|rawat|bpjs|dinas kesehatan)/', $fullText)) {
+                $kategoriNama = 'Kesehatan';
+                $urgensi = 'Normal';
+            } elseif (preg_match('/(pasar|harga|modal|umkm|dagang|ekonomi|pedagang|toko|beli|jual)/', $fullText)) {
+                $kategoriNama = 'Ekonomi';
+                $urgensi = 'Normal';
+            } elseif (preg_match('/(maling|curi|rampok|begal|narkoba|polisi|aman|keamanan|patroli|kriminal)/', $fullText)) {
+                $kategoriNama = 'Keamanan';
+                $urgensi = 'Darurat';
+            } else {
+                $kategoriNama = 'Pelayanan Publik';
+                $urgensi = 'Normal';
+            }
+        }
+
+        // Map category to Komisi ID
+        $komisiId = 1; // Default to Komisi I
+        switch ($kategoriNama) {
+            case 'Keamanan':
+            case 'Pelayanan Publik':
+                $komisiId = 1; // Komisi I: Bidang Pemerintahan, Hukum, dan HAM
+                break;
+            case 'Ekonomi':
+                $komisiId = 2; // Komisi II: Bidang Ekonomi, Keuangan, dan Industri
+                break;
+            case 'Infrastruktur':
+            case 'Lingkungan':
+            case 'Lingkungan Hidup':
+            case 'Transportasi':
+                $komisiId = 3; // Komisi III: Bidang Pembangunan, Infrastruktur, dan Lingkungan
+                break;
+            case 'Kesehatan':
+            case 'Pendidikan':
+            case 'Sosial':
+            case 'Sosial & Kesejahteraan':
+                $komisiId = 4; // Komisi IV: Bidang Kesejahteraan Rakyat, Pendidikan, dan Kesehatan
+                break;
+            default:
+                $komisiId = 1;
+        }
+
+        // Update the complaint with automatic classification (without routing to commission yet)
+        $pengaduan->update([
+            'ai_kategori' => $kategoriNama,
+            'ai_confidence' => $confidence,
+            'ai_sentimen' => $sentimen,
+            'ai_urgensi' => $urgensi,
+        ]);
 
         // Handle file uploads
         if ($request->hasFile('lampiran')) {
@@ -117,8 +176,19 @@ class PengaduanPublicController extends Controller
         return $redirect;
     }
 
-    public function tracking()
+    public function tracking(Request $request)
     {
+        if ($request->has('search')) {
+            $search = $request->input('search');
+            $pengaduan = Pengaduan::with(['tindakLanjut.user', 'disposisi.komisiTujuan', 'kategori'])
+                ->where(function($query) use ($search) {
+                    $query->where('ticket_number', $search)
+                          ->orWhere('nik', $search);
+                })
+                ->first();
+
+            return view('public.pengaduan.tracking', compact('pengaduan'));
+        }
         return view('public.pengaduan.tracking');
     }
 
@@ -131,8 +201,10 @@ class PengaduanPublicController extends Controller
         $search = $request->input('search');
 
         $pengaduan = Pengaduan::with(['tindakLanjut.user', 'disposisi.komisiTujuan', 'kategori'])
-            ->where('ticket_number', $search)
-            ->orWhere('nik', $search)
+            ->where(function($query) use ($search) {
+                $query->where('ticket_number', $search)
+                      ->orWhere('nik', $search);
+            })
             ->first();
 
         if (!$pengaduan) {
@@ -142,8 +214,26 @@ class PengaduanPublicController extends Controller
         return view('public.pengaduan.tracking', compact('pengaduan'));
     }
 
-    public function ratingForm()
+    public function ratingForm(Request $request)
     {
+        $search = $request->query('search');
+        if ($search) {
+            $pengaduan = Pengaduan::where(function($query) use ($search) {
+                $query->where('ticket_number', $search)
+                      ->orWhere('nik', $search);
+            })->first();
+
+            if ($pengaduan) {
+                if ($pengaduan->status !== 'Selesai') {
+                    return redirect()->route('pengaduan.tracking', ['search' => $search])
+                        ->with('error', 'Pengaduan belum selesai ditangani.');
+                }
+                if ($pengaduan->rating !== null) {
+                    return redirect()->route('pengaduan.tracking', ['search' => $search])
+                        ->with('error', 'Anda sudah memberikan penilaian untuk pengaduan ini.');
+                }
+            }
+        }
         return view('public.pengaduan.rating');
     }
 
@@ -155,13 +245,20 @@ class PengaduanPublicController extends Controller
             'komentar_rating' => 'nullable|string|max:1000',
         ]);
 
-        $pengaduan = Pengaduan::where('ticket_number', $request->search)
-            ->orWhere('nik', $request->search)
-            ->where('status', 'Selesai')
-            ->first();
+        $pengaduan = Pengaduan::where(function($query) use ($request) {
+            $query->where('ticket_number', $request->search)
+                  ->orWhere('nik', $request->search);
+        })
+        ->where('status', 'Selesai')
+        ->first();
 
         if (!$pengaduan) {
             return back()->with('error', 'Pengaduan tidak ditemukan atau belum selesai ditangani.');
+        }
+
+        if ($pengaduan->rating !== null) {
+            return redirect()->route('pengaduan.tracking', ['search' => $request->search])
+                ->with('error', 'Anda sudah memberikan penilaian untuk pengaduan ini.');
         }
 
         $pengaduan->update([
@@ -169,6 +266,7 @@ class PengaduanPublicController extends Controller
             'komentar_rating' => $request->komentar_rating,
         ]);
 
-        return back()->with('success', 'Terima kasih atas penilaian Anda!');
+        return redirect()->route('pengaduan.tracking', ['search' => $request->search])
+            ->with('success', 'Terima kasih atas penilaian Anda!');
     }
 }

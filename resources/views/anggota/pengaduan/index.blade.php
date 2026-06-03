@@ -32,7 +32,7 @@
                         @if($p->kategori)
                             <span class="badge badge-blue">{{ $p->kategori->nama }}</span>
                         @elseif($p->ai_kategori)
-                            <span class="badge badge-blue">{{ $p->ai_kategori }} <small>(AI)</small></span>
+                            <span class="badge badge-blue">{{ $p->ai_kategori }}</span>
                         @else
                             <span class="badge badge-secondary">-</span>
                         @endif

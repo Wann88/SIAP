@@ -113,6 +113,35 @@
             .mobile-toggle { display: block; }
             .grid-2, .form-grid { grid-template-columns: 1fr; }
         }
+        /* ===== PAGINATION ===== */
+        .pagination { display: flex; list-style: none; gap: 0.35rem; align-items: center; justify-content: flex-start; font-size: 0.85rem; font-weight: 500; margin-top: 1rem; flex-wrap: wrap; }
+        .page-item .page-link { padding: 0.4rem 0.8rem; border: 1px solid #e2e8f0; border-radius: 6px; color: #475569; text-decoration: none; background: white; transition: all 0.2s; }
+        .page-item .page-link:hover { background: #f8fafc; border-color: #cbd5e1; color: #1e293b; }
+        .page-item.active .page-link { background: #2563eb; color: white; border-color: #2563eb; }
+        .page-item.disabled .page-link { opacity: 0.5; pointer-events: none; background: #f8fafc; }
+        
+        /* Fix Bootstrap 5 paginator wrappers */
+        .d-flex { display: flex !important; }
+        .d-none { display: none !important; }
+        .justify-content-between { justify-content: space-between !important; }
+        .align-items-center { align-items: center !important; }
+        .text-muted { color: #64748b !important; font-size: 0.85rem; }
+        .fw-semibold { font-weight: 600 !important; }
+        .flex-fill { flex: 1 1 auto !important; }
+        
+        @media (min-width: 576px) {
+            .d-sm-none { display: none !important; }
+            .d-sm-flex { display: flex !important; }
+            .justify-content-sm-between { justify-content: space-between !important; }
+            .align-items-sm-center { align-items: center !important; }
+            
+            /* Stack pagination: numbers on top, text below */
+            nav .d-sm-flex { 
+                flex-direction: column-reverse !important; 
+                gap: 0.75rem; 
+                align-items: center !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -145,6 +174,9 @@
                 <a href="{{ route('staf.jadwal.index') }}" class="sidebar-link {{ request()->routeIs('staf.jadwal.*') ? 'active' : '' }}">
                     <span class="icon">📅</span> Jadwal Rapat
                 </a>
+                <a href="{{ route('staf.komisi.index') }}" class="sidebar-link {{ request()->routeIs('staf.komisi.index') ? 'active' : '' }}">
+                    <span class="icon">🏛️</span> Info Komisi
+                </a>
             @elseif(auth()->user()->role === 'anggota')
                 <a href="{{ route('anggota.dashboard') }}" class="sidebar-link {{ request()->routeIs('anggota.dashboard') ? 'active' : '' }}">
                     <span class="icon">📊</span> Dashboard
@@ -162,7 +194,7 @@
 
                 <div class="sidebar-label">Manajemen</div>
                 <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                    <span class="icon">👥</span> Kelola Akun
+                    <span class="icon">👥</span> Manajemen Anggota
                 </a>
                 <a href="{{ route('admin.komisi.index') }}" class="sidebar-link {{ request()->routeIs('admin.komisi.*') ? 'active' : '' }}">
                     <span class="icon">🏛️</span> Kelola Komisi
@@ -180,7 +212,7 @@
                 <span class="icon">📈</span> Pengaduan Masuk
             </a>
             <a href="{{ route('laporan.klasifikasi-topik') }}" class="sidebar-link sidebar-report-link {{ request()->routeIs('laporan.klasifikasi-topik') ? 'active' : '' }}">
-                <span class="icon">🤖</span> Klasifikasi AI
+                <span class="icon">📁</span> Analisis Topik
             </a>
             <a href="{{ route('laporan.sentimen') }}" class="sidebar-link sidebar-report-link {{ request()->routeIs('laporan.sentimen') ? 'active' : '' }}">
                 <span class="icon">😊</span> Sentimen

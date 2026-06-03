@@ -34,7 +34,7 @@
     <h3 class="card-title" style="margin-bottom: 0.75rem;">📋 Data Pengaduan ({{ $data->count() }} data)</h3>
     <div class="table-wrapper">
         <table>
-            <thead><tr><th>No</th><th>Tiket</th><th>Pelapor</th><th>Judul</th><th>Kategori AI</th><th>Urgensi</th><th>Status</th><th>Tanggal</th></tr></thead>
+            <thead><tr><th>No</th><th>Tiket</th><th>Pelapor</th><th>Judul</th><th>Kategori Laporan</th><th>Urgensi</th><th>Status</th><th>Tanggal</th></tr></thead>
             <tbody>
                 @foreach($data as $idx => $p)
                 <tr>

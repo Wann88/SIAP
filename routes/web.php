@@ -52,6 +52,7 @@ Route::prefix('staf')->name('staf.')->middleware(['auth', 'role:staf'])->group(f
     Route::get('/pengaduan/{id}', [PengaduanController::class, 'show'])->name('pengaduan.show');
     Route::post('/pengaduan/{id}/tindak-lanjut', [PengaduanController::class, 'tindakLanjut'])->name('pengaduan.tindak-lanjut');
     Route::post('/pengaduan/{id}/disposisi', [PengaduanController::class, 'disposisi'])->name('pengaduan.disposisi');
+    Route::get('/komisi', [PengaduanController::class, 'listKomisi'])->name('komisi.index');
 
     // Jadwal Rapat
     Route::resource('/jadwal', JadwalRapatController::class)->except(['show']);

@@ -49,12 +49,38 @@ class BerandaController extends Controller
             ->get()
             ->pluck('total', 'status');
 
-        // Pengaduan per kecamatan (untuk peta Leaflet)
-        $pengaduanPerKecamatan = Pengaduan::select('kecamatan', DB::raw('COUNT(*) as total'))
-            ->whereNotNull('kecamatan')
+        // Pengaduan per kecamatan dengan detail lengkap (untuk peta Leaflet interaktif)
+        $allPengaduan = Pengaduan::whereNotNull('kecamatan')
             ->where('kecamatan', '!=', '')
-            ->groupBy('kecamatan')
             ->get();
+
+        $pengaduanPerKecamatan = $allPengaduan->groupBy('kecamatan')->map(function ($items, $kecamatan) {
+            $total = $items->count();
+
+            // Status counts
+            $statusCounts = $items->groupBy('status')->map->count();
+
+            // Category counts
+            $categoryCounts = $items->groupBy(fn($item) => $item->ai_kategori ?: 'Lainnya')->map->count();
+
+            // Recent 3 complaints
+            $recent = $items->sortByDesc('created_at')->take(3)->map(function ($item) {
+                return [
+                    'ticket_number' => $item->ticket_number,
+                    'judul' => strlen($item->judul) > 65 ? substr($item->judul, 0, 62) . '...' : $item->judul,
+                    'status' => $item->status,
+                    'tanggal' => $item->created_at->format('d M Y'),
+                ];
+            })->values();
+
+            return [
+                'kecamatan' => $kecamatan,
+                'total' => $total,
+                'status_counts' => $statusCounts,
+                'category_counts' => $categoryCounts,
+                'recent_complaints' => $recent,
+            ];
+        })->values();
 
         return view('public.beranda', compact(
             'totalPengaduan', 'pengaduanSelesai', 'persenTindakLanjut',

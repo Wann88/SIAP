@@ -43,7 +43,11 @@
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
                             <a href="{{ route('staf.berita.edit', $b->id) }}" class="btn btn-yellow btn-sm" style="padding: 0.25rem 0.5rem;">⚙️</a>
-                            <form action="{{ route('staf.berita.destroy', $b->id) }}" method="POST" onsubmit="return confirm('Hapus berita ini?')">
+                            <form action="{{ route('staf.berita.destroy', $b->id) }}" method="POST"
+                                data-confirm
+                                data-confirm-title="Hapus Berita?"
+                                data-confirm-text="Berita '{{ Str::limit($b->judul, 50) }}' akan dihapus permanen."
+                                data-confirm-btn="Ya, Hapus">
                                 @csrf @method('DELETE')
                                 <button class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem;">🗑️</button>
                             </form>

@@ -42,7 +42,11 @@
                     <td><a href="{{ route('staf.kehadiran.show', $j->id) }}" class="btn btn-outline btn-sm">📋 Absensi</a></td>
                     <td style="white-space: nowrap;">
                         <a href="{{ route('staf.jadwal.edit', $j->id) }}" class="btn btn-outline btn-sm">Edit</a>
-                        <form action="{{ route('staf.jadwal.destroy', $j->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus jadwal ini?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                        <form action="{{ route('staf.jadwal.destroy', $j->id) }}" method="POST" style="display:inline;"
+                            data-confirm
+                            data-confirm-title="Hapus Jadwal Rapat?"
+                            data-confirm-text="Jadwal '{{ $j->nama_rapat }}' dan data kehadiran terkait akan dihapus permanen."
+                            data-confirm-btn="Ya, Hapus">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                     </td>
                 </tr>
                 @empty

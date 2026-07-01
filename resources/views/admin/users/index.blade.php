@@ -22,7 +22,11 @@
                     <td><span class="badge {{ $u->is_active ? 'badge-green' : 'badge-gray' }}">{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                     <td style="white-space: nowrap;">
                         <a href="{{ route('admin.users.edit', $u->id) }}" class="btn btn-outline btn-sm">Edit</a>
-                        <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus user ini?')">
+                        <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" style="display:inline;"
+                            data-confirm
+                            data-confirm-title="Hapus Anggota?"
+                            data-confirm-text="Akun {{ $u->name }} akan dihapus permanen dan tidak dapat dikembalikan."
+                            data-confirm-btn="Ya, Hapus">
                             @csrf @method('DELETE')
                             <button class="btn btn-danger btn-sm">Hapus</button>
                         </form>

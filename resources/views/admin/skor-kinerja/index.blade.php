@@ -21,7 +21,12 @@
     <form action="{{ route('admin.skor-kinerja.recalculate') }}" method="POST" style="display: flex; gap: 0.5rem; align-items: end;">
         @csrf
         <input type="hidden" name="periode" value="{{ $periode }}">
-        <button class="btn btn-primary btn-sm" onclick="return confirm('Hitung ulang skor kinerja untuk periode ini?')">🔄 Hitung Ulang Skor</button>
+        <button class="btn btn-primary btn-sm"
+            data-swal-confirm
+            data-swal-title="Hitung Ulang Skor?"
+            data-swal-text="Skor kinerja semua anggota untuk periode ini akan dihitung ulang berdasarkan data terkini."
+            data-swal-btn="Ya, Hitung Ulang"
+            data-swal-icon="question">🔄 Hitung Ulang Skor</button>
     </form>
 </div>
 
@@ -29,7 +34,7 @@
     <div class="table-wrapper">
         <table>
             <thead>
-                <tr><th>#</th><th>Nama Anggota</th><th>Komisi</th><th style="text-align:center;">Kehadiran (40%)</th><th style="text-align:center;">Kegiatan (30%)</th><th style="text-align:center;">Respons (30%)</th><th style="text-align:center;">Total</th><th>Grade</th></tr>
+                <tr><th>#</th><th>Nama Anggota</th><th>Komisi</th><th style="text-align:center;">Kehadiran</th><th style="text-align:center;">Kegiatan</th><th style="text-align:center;">Respons </th><th style="text-align:center;">Total</th><th>Grade</th></tr>
             </thead>
             <tbody>
                 @forelse($skorList as $idx => $s)

@@ -62,4 +62,30 @@ class AIClassificationService
             return false;
         }
     }
+
+    /**
+     * Ambil hasil evaluasi model (accuracy, precision, recall, F1, confusion matrix).
+     *
+     * @return array|null
+     */
+    public function evaluate(): ?array
+    {
+        try {
+            $response = Http::timeout(60)->get("{$this->baseUrl}/api/evaluate");
+
+            if ($response->successful()) {
+                return $response->json();
+            }
+
+            Log::warning('AI Evaluate failed', [
+                'status' => $response->status(),
+                'body'   => $response->body(),
+            ]);
+
+            return null;
+        } catch (\Exception $e) {
+            Log::error('AI Evaluate error: ' . $e->getMessage());
+            return null;
+        }
+    }
 }

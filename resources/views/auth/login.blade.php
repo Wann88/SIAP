@@ -106,12 +106,12 @@
 
         <a href="{{ route('beranda') }}" class="back-link">← Kembali ke Beranda</a>
 
-        <div class="demo-box">
+        <!-- <div class="demo-box">
             <h4>Akun Demo</h4>
             <div class="demo-item"><strong>Admin:</strong> admin / admin123</div>
             <div class="demo-item"><strong>Staf:</strong> staf1 / staf123</div>
             <div class="demo-item"><strong>Anggota:</strong> (lihat di admin panel)</div>
-        </div>
+        </div> -->
     </div>
 </body>
 </html>

@@ -16,7 +16,11 @@
                 <td>{{ $k->anggota_count }}</td>
                 <td>
                     <a href="{{ route('admin.komisi.edit', $k->id) }}" class="btn btn-outline btn-sm">Edit</a>
-                    <form action="{{ route('admin.komisi.destroy', $k->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                    <form action="{{ route('admin.komisi.destroy', $k->id) }}" method="POST" style="display:inline;"
+                        data-confirm
+                        data-confirm-title="Hapus Komisi?"
+                        data-confirm-text="Komisi {{ $k->nama }} akan dihapus. Pastikan tidak ada anggota yang terdaftar."
+                        data-confirm-btn="Ya, Hapus">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                 </td>
             </tr>
             @endforeach

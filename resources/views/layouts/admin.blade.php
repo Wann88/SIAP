@@ -205,8 +205,12 @@
                 <a href="{{ route('admin.skor-kinerja.index') }}" class="sidebar-link {{ request()->routeIs('admin.skor-kinerja.*') ? 'active' : '' }}">
                     <span class="icon">⭐</span> Skor Kinerja
                 </a>
+                <!-- <a href="{{ route('admin.ai-evaluasi.index') }}" class="sidebar-link {{ request()->routeIs('admin.ai-evaluasi.*') ? 'active' : '' }}">
+                    <span class="icon">🤖</span> Evaluasi AI
+                </a> -->
             @endif
             
+            @if(in_array(auth()->user()->role, ['admin', 'staf']))
             <div class="sidebar-label">Pusat Laporan</div>
             <a href="{{ route('laporan.pengaduan-masuk') }}" class="sidebar-link sidebar-report-link {{ request()->routeIs('laporan.pengaduan-masuk') ? 'active' : '' }}">
                 <span class="icon">📈</span> Pengaduan Masuk
@@ -235,6 +239,7 @@
             <a href="{{ route('laporan.respons-rate') }}" class="sidebar-link sidebar-report-link {{ request()->routeIs('laporan.respons-rate') ? 'active' : '' }}">
                 <span class="icon">⚡</span> Respons Rate
             </a>
+            @endif
 
             <div class="sidebar-label">Lainnya</div>
             <a href="{{ route('beranda') }}" class="sidebar-link">
@@ -266,17 +271,9 @@
         </div>
 
         <div class="content-area">
-            @if(session('success'))
-                <div class="alert alert-success">✅ {{ session('success') }}</div>
-            @endif
-            @if(session('error'))
-                <div class="alert alert-error">❌ {{ session('error') }}</div>
-            @endif
             @if($errors->any())
                 <div class="alert alert-error">
-                    @foreach($errors->all() as $error)
-                        <p>{{ $error }}</p>
-                    @endforeach
+                    @foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach
                 </div>
             @endif
 
@@ -284,9 +281,90 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.min.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
+
+        // ===== SWEETALERT: Notifikasi session flash =====
+        @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Berhasil!',
+            text: @json(session('success')),
+            confirmButtonColor: '#2563eb',
+            timer: 3500,
+            timerProgressBar: true,
+            showConfirmButton: true,
+            confirmButtonText: 'OK',
+        });
+        @endif
+
+        @if(session('error'))
+        Swal.fire({
+            icon: 'error',
+            title: 'Gagal!',
+            text: @json(session('error')),
+            confirmButtonColor: '#dc2626',
+        });
+        @endif
+
+        // ===== SWEETALERT: Ganti semua confirm() pada form DELETE =====
+        document.querySelectorAll('form[data-confirm]').forEach(function(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const title   = form.dataset.confirmTitle   || 'Yakin ingin menghapus?';
+                const text    = form.dataset.confirmText    || 'Data yang dihapus tidak dapat dikembalikan.';
+                const btnText = form.dataset.confirmBtn     || 'Ya, Hapus';
+                const btnColor = form.dataset.confirmColor  || '#dc2626';
+                const icon    = form.dataset.confirmIcon    || 'warning';
+
+                Swal.fire({
+                    icon: icon,
+                    title: title,
+                    text: text,
+                    showCancelButton: true,
+                    confirmButtonText: btnText,
+                    cancelButtonText: 'Batal',
+                    confirmButtonColor: btnColor,
+                    cancelButtonColor: '#64748b',
+                    reverseButtons: true,
+                }).then(function(result) {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+
+        // ===== SWEETALERT: Tombol aksi non-hapus (misal recalculate) =====
+        document.querySelectorAll('[data-swal-confirm]').forEach(function(el) {
+            el.addEventListener('click', function(e) {
+                e.preventDefault();
+                const form    = el.closest('form');
+                const title   = el.dataset.swalTitle  || 'Konfirmasi';
+                const text    = el.dataset.swalText   || 'Lanjutkan aksi ini?';
+                const btnText = el.dataset.swalBtn    || 'Ya, Lanjutkan';
+                const icon    = el.dataset.swalIcon   || 'question';
+
+                Swal.fire({
+                    icon: icon,
+                    title: title,
+                    text: text,
+                    showCancelButton: true,
+                    confirmButtonText: btnText,
+                    cancelButtonText: 'Batal',
+                    confirmButtonColor: '#2563eb',
+                    cancelButtonColor: '#64748b',
+                    reverseButtons: true,
+                }).then(function(result) {
+                    if (result.isConfirmed) {
+                        if (form) form.submit();
+                    }
+                });
+            });
+        });
+
         document.querySelectorAll('[data-countup]').forEach(function(el) {
             const target = parseFloat(el.getAttribute('data-countup'));
             if (isNaN(target)) return;

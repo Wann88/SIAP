@@ -12,6 +12,7 @@ use App\Http\Controllers\Staf\PengaduanController;
 use App\Http\Controllers\Staf\JadwalRapatController;
 use App\Http\Controllers\Staf\KehadiranController;
 use App\Http\Controllers\Anggota\PengaduanKomisiController;
+use App\Http\Controllers\Admin\AIEvaluasiController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\KomisiController;
@@ -82,10 +83,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     // Skor Kinerja
     Route::get('/skor-kinerja', [SkorKinerjaController::class, 'index'])->name('skor-kinerja.index');
     Route::post('/skor-kinerja/recalculate', [SkorKinerjaController::class, 'recalculate'])->name('skor-kinerja.recalculate');
+    // Evaluasi AI
+    Route::get('/ai-evaluasi', [AIEvaluasiController::class, 'index'])->name('ai-evaluasi.index');
 });
 
-// === LAPORAN (Staf, Admin, Anggota) ===
-Route::prefix('laporan')->name('laporan.')->middleware(['auth'])->group(function () {
+// === LAPORAN (Admin & Staf only) ===
+Route::prefix('laporan')->name('laporan.')->middleware(['auth', 'role:admin,staf'])->group(function () {
     Route::get('/pengaduan-masuk', [LaporanController::class, 'pengaduanMasuk'])->name('pengaduan-masuk');
     Route::get('/klasifikasi-topik', [LaporanController::class, 'klasifikasiTopik'])->name('klasifikasi-topik');
     Route::get('/sentimen', [LaporanController::class, 'sentimenPengaduan'])->name('sentimen');

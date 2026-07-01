@@ -9,10 +9,13 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 
 import os
 import re
+import json
 import joblib
 import numpy as np
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 
 app = Flask(__name__)
 CORS(app)
@@ -215,6 +218,86 @@ def classify_batch():
             results.append({'error': str(e)})
     
     return jsonify({'results': results})
+
+
+@app.route('/api/evaluate', methods=['GET'])
+def evaluate():
+    """
+    Evaluasi performa model menggunakan data training (cross-validation 5-fold).
+    Mengembalikan accuracy, precision, recall, F1-score, dan confusion matrix
+    untuk model topik, sentimen, dan urgensi.
+    """
+    if not models:
+        return jsonify({'error': 'Model belum dimuat. Jalankan train_model.py terlebih dahulu.'}), 503
+
+    # Load training data
+    data_path = os.path.join(os.path.dirname(__file__), 'data', 'training_data.json')
+    try:
+        with open(data_path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        return jsonify({'error': 'File training_data.json tidak ditemukan.'}), 503
+
+    texts_raw  = [d['teks']     for d in data]
+    y_topic    = [d['kategori'] for d in data]
+    y_sentimen = [d['sentimen'] for d in data]
+    y_urgensi  = [d['urgensi']  for d in data]
+
+    texts_clean = [preprocess_text(t) for t in texts_raw]
+    n_samples   = len(texts_clean)
+    cv_folds    = min(5, n_samples)
+
+    result = {
+        'total_data': n_samples,
+        'cv_folds': cv_folds,
+        'models': {}
+    }
+
+    def build_metrics(vectorizer_key, model_key, y_true, label):
+        X = models[vectorizer_key].transform(texts_clean)
+        clf = models[model_key]
+
+        # Cross-validation accuracy
+        cv = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=42)
+        cv_scores = cross_val_score(clf, X, y_true, cv=cv, scoring='accuracy')
+
+        # Full dataset predictions for classification report
+        y_pred = clf.predict(X)
+        report = classification_report(y_true, y_pred, output_dict=True, zero_division=0)
+        cm     = confusion_matrix(y_true, y_pred).tolist()
+        labels = sorted(list(set(y_true)))
+
+        # Per-class metrics
+        per_class = {}
+        for lbl in labels:
+            per_class[lbl] = {
+                'precision': round(report.get(lbl, {}).get('precision', 0) * 100, 1),
+                'recall':    round(report.get(lbl, {}).get('recall',    0) * 100, 1),
+                'f1_score':  round(report.get(lbl, {}).get('f1-score',  0) * 100, 1),
+                'support':   int(report.get(lbl, {}).get('support',     0)),
+            }
+
+        return {
+            'cv_accuracy_mean': round(float(cv_scores.mean()) * 100, 2),
+            'cv_accuracy_std':  round(float(cv_scores.std())  * 100, 2),
+            'train_accuracy':   round(accuracy_score(y_true, y_pred) * 100, 2),
+            'macro_precision':  round(report['macro avg']['precision'] * 100, 2),
+            'macro_recall':     round(report['macro avg']['recall']    * 100, 2),
+            'macro_f1':         round(report['macro avg']['f1-score']  * 100, 2),
+            'weighted_f1':      round(report['weighted avg']['f1-score'] * 100, 2),
+            'labels':           labels,
+            'confusion_matrix': cm,
+            'per_class':        per_class,
+        }
+
+    try:
+        result['models']['topik']   = build_metrics('topic_vectorizer',     'topic_model',     y_topic,    'Topik')
+        result['models']['sentimen'] = build_metrics('sentiment_vectorizer', 'sentiment_model', y_sentimen, 'Sentimen')
+        result['models']['urgensi'] = build_metrics('urgency_vectorizer',   'urgency_model',   y_urgensi,  'Urgensi')
+    except Exception as e:
+        return jsonify({'error': f'Evaluation error: {str(e)}'}), 500
+
+    return jsonify(result)
 
 
 if __name__ == '__main__':
